@@ -31,19 +31,20 @@ class BaseController:
         self.app.add_url_rule(endereco_url,nome_rota,funcao_protegida,methods=metodos)
 
   def proteger_rota(self,funcao,perfil=None):
-    """
-    Função responsável por proteger as rotas, para que não seja possível acessar uma rota
-    sem estar logado antes conforme seu perfil, se estiver logado, a funcao ignora
-    caso contrário, será redirecionado para a página de login
-    """
+    # """
+    # Função responsável por proteger as rotas, para que não seja possível acessar uma rota
+    # sem estar logado antes conforme seu perfil, se estiver logado, a funcao ignora
+    # caso contrário, será redirecionado para a página de login
+    # """
 
     @wraps(funcao)
     def rota_protegida(*args,**kwargs):
+      # retorna a funcao, mas antes faz a verificacao
       if not session.get("usuario_logado"):
-        return redirect(url_for("pagina_login"))
+        return redirect(url_for("login"))
 
       if perfil is not None and perfil != "autenticado":
         if session.get("perfil_logado") != perfil:
           abort(403)
-        return funcao(*args,**kwargs)
+      return funcao(*args,**kwargs)
     return rota_protegida
